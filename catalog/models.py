@@ -4,7 +4,6 @@ from django.urls import reverse
 
 
 class Genre(models.Model):
-    """Модель, представляющая книжный жанр."""
     name = models.CharField(
         max_length=200,
         help_text="Enter a book genre (e.g. Science Fiction, French Poetry etc.)"
@@ -15,7 +14,6 @@ class Genre(models.Model):
 
 
 class Language(models.Model):
-    """Модель, представляющая язык книги (например, English, French, Japanese)."""
     name = models.CharField(
         max_length=200,
         help_text="Enter the book's natural language (e.g. English, French, Japanese etc.)"
@@ -26,7 +24,6 @@ class Language(models.Model):
 
 
 class Book(models.Model):
-    """Модель, представляющая книгу (но не конкретный экземпляр)."""
     title = models.CharField(max_length=200)
     author = models.ForeignKey('Author', on_delete=models.SET_NULL, null=True)
     summary = models.TextField(max_length=1000, help_text="Enter a brief description of the book")
@@ -44,9 +41,13 @@ class Book(models.Model):
     def get_absolute_url(self):
         return reverse('book-detail', args=[str(self.id)])
 
+    def display_genre(self):
+        return ', '.join([genre.name for genre in self.genre.all()[:3]])
+
+    display_genre.short_description = 'Genre'
+
 
 class BookInstance(models.Model):
-    """Модель, представляющая конкретную копию книги, которую можно взять в библиотеке."""
     id = models.UUIDField(
         primary_key=True,
         default=uuid.uuid4,
@@ -79,7 +80,6 @@ class BookInstance(models.Model):
 
 
 class Author(models.Model):
-    """Модель, представляющая автора."""
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     date_of_birth = models.DateField(null=True, blank=True)
