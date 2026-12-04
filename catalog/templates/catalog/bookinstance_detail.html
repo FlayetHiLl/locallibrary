@@ -1,0 +1,9 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Copy: {{ bookinstance.id }}</h1>
+  <p><strong>Book:</strong> <a href="{{ bookinstance.book.get_absolute_url }}">{{ bookinstance.book.title }}</a></p>
+  <p><strong>Imprint:</strong> {{ bookinstance.imprint }}</p>
+  <p><strong>Status:</strong> {{ bookinstance.get_status_display }}</p>
+  {% if bookinstance.due_back %}<p><strong>Due back:</strong> {{ bookinstance.due_back }}</p>{% endif %}
+{% endblock %}

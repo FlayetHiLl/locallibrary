@@ -1,0 +1,17 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Book Copies in Library</h1>
+
+  {% if bookinstance_list %}
+  <ul>
+    {% for bookinst in bookinstance_list %}
+    <li class="{% if bookinst.is_overdue %}text-danger{% endif %}">
+      <a href="{{ bookinst.get_absolute_url }}">{{ bookinst.book.title }}</a> ({{ bookinst.imprint }}) - {{ bookinst.get_status_display }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+    <p>There are no book copies in the library.</p>
+  {% endif %}
+{% endblock %}

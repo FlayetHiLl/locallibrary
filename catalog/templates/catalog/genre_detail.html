@@ -1,0 +1,12 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Genre: {{ genre.name }}</h1>
+  <ul>
+    {% for book in genre.book_set.all %}
+      <li><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></li>
+    {% empty %}
+      <li>No books in this genre.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -14,6 +14,9 @@ class Genre(models.Model):
     def __str__(self):
         return self.name
 
+    def get_absolute_url(self):
+        return reverse('genre-detail', args=[str(self.id)])
+
 
 class Language(models.Model):
     name = models.CharField(
@@ -23,6 +26,9 @@ class Language(models.Model):
 
     def __str__(self):
         return self.name
+
+    def get_absolute_url(self):
+        return reverse('language-detail', args=[str(self.id)])
 
 
 class Book(models.Model):
@@ -87,6 +93,9 @@ class BookInstance(models.Model):
 
     def __str__(self):
         return f'{self.id} ({self.book.title})'
+
+    def get_absolute_url(self):
+        return reverse('bookinstance-detail', args=[str(self.id)])
 
 
 class Author(models.Model):

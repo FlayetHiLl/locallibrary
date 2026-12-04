@@ -1,0 +1,12 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Language: {{ language.name }}</h1>
+  <ul>
+    {% for book in language.book_set.all %}
+      <li><a href="{{ book.get_absolute_url }}">{{ book.title }}</a></li>
+    {% empty %}
+      <li>No books in this language.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
